@@ -804,7 +804,7 @@ export class WhatsAppService implements WhatsAppBackend {
       if (message && message.hasMedia) {
         log.info(`Downloading media for message ${messageId}`);
         const media = await message.downloadMedia();
-        return media;
+        return media ?? null;
       }
       log.warn(`Message ${messageId} not found or has no media.`);
       return null;
@@ -817,7 +817,8 @@ export class WhatsAppService implements WhatsAppBackend {
   // --- Helper Mappers ---
 
   private mapSentMessage(message: WAWebJS.Message): SentMessage {
-    return { id: message.id._serialized, timestamp: message.timestamp };
+    const id = message?.id?._serialized || (message?.id as any)?.$1 || String(message?.id || Date.now());
+    return { id, timestamp: message?.timestamp || Math.floor(Date.now() / 1000) };
   }
 
   private mapContactToSimpleContact(contact: WAWebJS.Contact): SimpleContact {
