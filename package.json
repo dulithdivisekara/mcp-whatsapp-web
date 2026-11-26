@@ -85,6 +85,6 @@
   },
   "optionalDependencies": {
     "@whiskeysockets/baileys": "7.0.0-rc14",
-    "better-sqlite3": "12.8.0"
+    "better-sqlite3": "^12.8.0"
   }
 }
